@@ -14,89 +14,295 @@
   <div class="dashboard-shell">
     <aside class="sidebar">
       <a class="navbar-brand d-flex align-items-center gap-2 mb-4 text-white" href="index.html">
-        <img class="site-logo" src="assets/stackly-logo-theme.svg" alt="Stackly logo">
+        <img class="site-logo sidebar-logo" src="assets/stackly-whitish_blue-logo.webp" alt="Stackly logo">
       </a>
-      <nav class="nav flex-column">
-        <a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
-        <a class="nav-link" href="#"><i class="bi bi-bar-chart me-2"></i>Analytics</a>
-        <a class="nav-link" href="#"><i class="bi bi-megaphone me-2"></i>Campaigns</a>
-        <a class="nav-link" href="#"><i class="bi bi-person-plus me-2"></i>Leads</a>
-        <a class="nav-link" href="#"><i class="bi bi-people me-2"></i>Clients</a>
-        <a class="nav-link" href="#"><i class="bi bi-file-earmark-text me-2"></i>Reports</a>
-        <a class="nav-link" href="#"><i class="bi bi-gear me-2"></i>Settings</a>
-        <a class="nav-link" href="#profile"><i class="bi bi-person-circle me-2"></i>Profile</a>
-        <button class="nav-link text-start border-0 bg-transparent" data-logout><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+      <nav class="nav flex-column dashboard-nav" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#" data-dashboard-link="dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a class="nav-link" href="#" data-dashboard-link="analytics"><i class="bi bi-bar-chart me-2"></i>Analytics</a>
+        <a class="nav-link" href="#" data-dashboard-link="campaigns"><i class="bi bi-megaphone me-2"></i>Campaigns</a>
+        <a class="nav-link" href="#" data-dashboard-link="leads"><i class="bi bi-person-plus me-2"></i>Leads</a>
+        <a class="nav-link" href="#" data-dashboard-link="clients"><i class="bi bi-people me-2"></i>Clients</a>
+        <a class="nav-link" href="#" data-dashboard-link="reports"><i class="bi bi-file-earmark-text me-2"></i>Reports</a>
+        <a class="nav-link" href="#" data-dashboard-link="settings"><i class="bi bi-gear me-2"></i>Settings</a>
+        <a class="nav-link" href="#" data-dashboard-link="profile"><i class="bi bi-person-circle me-2"></i>Profile</a>
+        <button class="nav-link text-start border-0 bg-transparent w-100" type="button" data-logout>
+          <i class="bi bi-box-arrow-right me-2"></i>Logout
+        </button>
       </nav>
       <button class="theme-toggle mt-4" data-theme-toggle aria-label="Toggle dark mode"></button>
     </aside>
+
     <main class="dashboard-main">
-      <div class="d-flex flex-wrap justify-content-between gap-3 align-items-center mb-4">
+      <div class="dashboard-topbar d-flex flex-wrap justify-content-between gap-3 align-items-center mb-4">
         <div>
           <h1 class="h2 fw-bold mb-1">Dashboard</h1>
           <p class="muted mb-0">Welcome back, <span data-user-name></span>.</p>
         </div>
-        <button class="btn btn-outline-primary" data-logout><i class="bi bi-box-arrow-right"></i> Logout</button>
+        <div class="dashboard-userbar d-flex flex-wrap align-items-center gap-3">
+          <div class="dashboard-user-email text-end">
+            <span class="d-block muted small text-uppercase letter-spacing">Logged in as</span>
+            <strong class="d-block" data-user-email></strong>
+          </div>
+          <button class="btn btn-outline-primary" type="button" data-logout>
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </div>
       </div>
 
-      <section class="row g-4 mb-4">
-        <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Total Clients</p><h2>512</h2></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Active Campaigns</p><h2>84</h2></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Revenue</p><h2>$248K</h2></div></div>
-        <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Leads Generated</p><h2>14,820</h2></div></div>
-      </section>
+      <div class="dashboard-panel-stack">
+        <section class="dashboard-panel is-active" data-dashboard-panel="dashboard">
+          <section class="row g-4 mb-4">
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Total Clients</p><h2>512</h2></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Active Campaigns</p><h2>84</h2></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Revenue</p><h2>$248K</h2></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Leads Generated</p><h2>14,820</h2></div></div>
+          </section>
 
-      <section class="row g-4 mb-4">
-        <div class="col-lg-6"><div class="dashboard-card"><h2 class="h5">Revenue Chart</h2><div class="chart-box"><canvas id="revenueChart" aria-label="Revenue chart"></canvas></div></div></div>
-        <div class="col-lg-6"><div class="dashboard-card"><h2 class="h5">Traffic Chart</h2><div class="chart-box"><canvas id="trafficChart" aria-label="Traffic chart"></canvas></div></div></div>
-        <div class="col-12"><div class="dashboard-card"><h2 class="h5">Marketing Performance Chart</h2><div class="chart-box"><canvas id="performanceChart" aria-label="Marketing performance chart"></canvas></div></div></div>
-      </section>
+          <section class="row g-4 mb-4">
+            <div class="col-lg-6"><div class="dashboard-card"><h2 class="h5">Revenue Chart</h2><div class="chart-box"><canvas id="revenueChart" aria-label="Revenue chart"></canvas></div></div></div>
+            <div class="col-lg-6"><div class="dashboard-card"><h2 class="h5">Traffic Chart</h2><div class="chart-box"><canvas id="trafficChart" aria-label="Traffic chart"></canvas></div></div></div>
+            <div class="col-12"><div class="dashboard-card"><h2 class="h5">Marketing Performance Chart</h2><div class="chart-box"><canvas id="performanceChart" aria-label="Marketing performance chart"></canvas></div></div></div>
+          </section>
 
-      <section class="row g-4">
-        <div class="col-xl-8">
+          <section class="row g-4">
+            <div class="col-xl-8">
+              <div class="dashboard-card">
+                <h2 class="h5 mb-3">Recent Activities</h2>
+                <div class="table-responsive">
+                  <table class="table align-middle">
+                    <thead>
+                      <tr>
+                        <th>Client Name</th>
+                        <th>Campaign</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>BrightCart</td><td>SEO Sprint</td><td><span class="badge text-bg-success">Active</span></td><td>2026-06-04</td></tr>
+                      <tr><td>FinEdge</td><td>PPC Launch</td><td><span class="badge text-bg-warning">Review</span></td><td>2026-06-05</td></tr>
+                      <tr><td>CloudNest</td><td>Website CRO</td><td><span class="badge text-bg-primary">Live</span></td><td>2026-06-06</td></tr>
+                      <tr><td>UrbanPeak</td><td>Email Flow</td><td><span class="badge text-bg-info">Testing</span></td><td>2026-06-07</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-xl-4">
+              <div class="dashboard-card h-100">
+                <h2 class="h5 mb-3">User Profile</h2>
+                <p class="mb-2"><strong>Name:</strong> <span data-user-name></span></p>
+                <p class="mb-2"><strong>Email:</strong> <span data-user-email></span></p>
+                <p class="mb-0"><strong>Role:</strong> <span data-user-role></span></p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="dashboard-panel" data-dashboard-panel="analytics" hidden>
+          <section class="row g-4 mb-4">
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Impressions</p><h2>2.8M</h2><p class="mb-0 text-success">+18.4% this month</p></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">CTR</p><h2>4.9%</h2><p class="mb-0 text-success">+0.8 points</p></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Conversion Rate</p><h2>7.2%</h2><p class="mb-0 text-success">+1.1 points</p></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">ROAS</p><h2>4.6x</h2><p class="mb-0 text-success">Stable growth</p></div></div>
+          </section>
+
+          <section class="row g-4">
+            <div class="col-lg-7">
+              <div class="dashboard-card h-100">
+                <h2 class="h5 mb-3">Channel Mix</h2>
+                <div class="d-grid gap-3">
+                  <div class="d-flex justify-content-between"><span>Google Ads</span><strong>38%</strong></div>
+                  <div class="d-flex justify-content-between"><span>Meta Ads</span><strong>24%</strong></div>
+                  <div class="d-flex justify-content-between"><span>Organic Search</span><strong>21%</strong></div>
+                  <div class="d-flex justify-content-between"><span>Email</span><strong>11%</strong></div>
+                  <div class="d-flex justify-content-between"><span>Referrals</span><strong>6%</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="dashboard-card h-100">
+                <h2 class="h5 mb-3">Analytics Notes</h2>
+                <ul class="mb-0 ps-3">
+                  <li>Paid search is driving the highest quality leads.</li>
+                  <li>Landing page conversions improved after the latest CRO changes.</li>
+                  <li>Retargeting audiences are outperforming cold traffic by 32%.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="dashboard-panel" data-dashboard-panel="campaigns" hidden>
+          <section class="row g-4 mb-4">
+            <div class="col-md-4"><div class="dashboard-card"><p class="muted mb-1">Active</p><h2>24</h2></div></div>
+            <div class="col-md-4"><div class="dashboard-card"><p class="muted mb-1">Scheduled</p><h2>11</h2></div></div>
+            <div class="col-md-4"><div class="dashboard-card"><p class="muted mb-1">Paused</p><h2>6</h2></div></div>
+          </section>
+
           <div class="dashboard-card">
-            <h2 class="h5 mb-3">Recent Activities</h2>
+            <h2 class="h5 mb-3">Campaign Pipeline</h2>
             <div class="table-responsive">
               <table class="table align-middle">
                 <thead>
                   <tr>
-                    <th>Client Name</th>
                     <th>Campaign</th>
+                    <th>Channel</th>
+                    <th>Budget</th>
                     <th>Status</th>
-                    <th>Date</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>BrightCart</td><td>SEO Sprint</td><td><span class="badge text-bg-success">Active</span></td><td>2026-06-04</td></tr>
-                  <tr><td>FinEdge</td><td>PPC Launch</td><td><span class="badge text-bg-warning">Review</span></td><td>2026-06-05</td></tr>
-                  <tr><td>CloudNest</td><td>Website CRO</td><td><span class="badge text-bg-primary">Live</span></td><td>2026-06-06</td></tr>
-                  <tr><td>UrbanPeak</td><td>Email Flow</td><td><span class="badge text-bg-info">Testing</span></td><td>2026-06-07</td></tr>
+                  <tr><td>Summer Growth Sprint</td><td>Google Ads</td><td>$18,000</td><td><span class="badge text-bg-success">Active</span></td></tr>
+                  <tr><td>Retargeting Lift</td><td>Meta Ads</td><td>$7,500</td><td><span class="badge text-bg-warning">Review</span></td></tr>
+                  <tr><td>Lead Magnet Launch</td><td>Email</td><td>$3,200</td><td><span class="badge text-bg-primary">Queued</span></td></tr>
+                  <tr><td>Brand Awareness Push</td><td>YouTube</td><td>$12,000</td><td><span class="badge text-bg-info">Testing</span></td></tr>
                 </tbody>
               </table>
             </div>
           </div>
-        </div>
-        <div class="col-xl-4" id="profile">
-          <div class="dashboard-card">
-            <h2 class="h5 mb-3">User Profile</h2>
-            <p class="mb-2"><strong>Name:</strong> <span data-user-name></span></p>
-            <p class="mb-2"><strong>Email:</strong> <span data-user-email></span></p>
-            <p class="mb-0"><strong>Role:</strong> <span data-user-role></span></p>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <footer class="mt-4 p-4 dashboard-card">
-        <div class="d-flex flex-wrap justify-content-between gap-3 align-items-center">
-          <div class="footer-brand">
-            <img class="site-logo" src="assets/stackly-logo-theme.svg" alt="Stackly logo">
+        <section class="dashboard-panel" data-dashboard-panel="leads" hidden>
+          <section class="row g-4 mb-4">
+            <div class="col-sm-4"><div class="dashboard-card"><p class="muted mb-1">Captured</p><h2>14,820</h2></div></div>
+            <div class="col-sm-4"><div class="dashboard-card"><p class="muted mb-1">Qualified</p><h2>5,430</h2></div></div>
+            <div class="col-sm-4"><div class="dashboard-card"><p class="muted mb-1">Won</p><h2>1,126</h2></div></div>
+          </section>
+
+          <div class="dashboard-card">
+            <h2 class="h5 mb-3">Lead Sources</h2>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Source</th>
+                    <th>Leads</th>
+                    <th>Quality</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Google Search</td><td>6,120</td><td><span class="badge text-bg-success">High</span></td></tr>
+                  <tr><td>Meta Ads</td><td>3,780</td><td><span class="badge text-bg-success">High</span></td></tr>
+                  <tr><td>Organic</td><td>2,540</td><td><span class="badge text-bg-primary">Medium</span></td></tr>
+                  <tr><td>Referrals</td><td>1,060</td><td><span class="badge text-bg-info">Warm</span></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          <div class="d-flex gap-2">
-            <a class="social-link" href="404.html" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a class="social-link" href="404.html" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a class="social-link" href="404.html" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </section>
+
+        <section class="dashboard-panel" data-dashboard-panel="clients" hidden>
+          <section class="row g-4 mb-4">
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Active Clients</p><h2>128</h2></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Retention</p><h2>94%</h2></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">Avg. Contract</p><h2>$8.4K</h2></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="dashboard-card"><p class="muted mb-1">NPS</p><h2>72</h2></div></div>
+          </section>
+
+          <div class="dashboard-card">
+            <h2 class="h5 mb-3">Client Accounts</h2>
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Service</th>
+                    <th>Account Owner</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>BrightCart</td><td>SEO + Content</td><td>Priya</td><td><span class="badge text-bg-success">Healthy</span></td></tr>
+                  <tr><td>FinEdge</td><td>PPC + CRO</td><td>Rahul</td><td><span class="badge text-bg-warning">Needs Review</span></td></tr>
+                  <tr><td>CloudNest</td><td>Full Funnel</td><td>Anita</td><td><span class="badge text-bg-success">Healthy</span></td></tr>
+                  <tr><td>UrbanPeak</td><td>Email + Retargeting</td><td>Arjun</td><td><span class="badge text-bg-info">Onboarding</span></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </footer>
+        </section>
+
+        <section class="dashboard-panel" data-dashboard-panel="reports" hidden>
+          <section class="row g-4 mb-4">
+            <div class="col-md-4"><div class="dashboard-card"><p class="muted mb-1">Weekly Reports</p><h2>18</h2></div></div>
+            <div class="col-md-4"><div class="dashboard-card"><p class="muted mb-1">Monthly Reports</p><h2>7</h2></div></div>
+            <div class="col-md-4"><div class="dashboard-card"><p class="muted mb-1">Exports</p><h2>39</h2></div></div>
+          </section>
+
+          <div class="dashboard-card">
+            <h2 class="h5 mb-3">Reporting Center</h2>
+            <div class="row g-3">
+              <div class="col-md-4"><div class="p-3 rounded-4 border h-100"><strong>Performance Summary</strong><p class="mb-0 muted">Executive overview of spend, leads, and revenue.</p></div></div>
+              <div class="col-md-4"><div class="p-3 rounded-4 border h-100"><strong>Channel Breakdown</strong><p class="mb-0 muted">Compare channel efficiency across all campaigns.</p></div></div>
+              <div class="col-md-4"><div class="p-3 rounded-4 border h-100"><strong>Client Report Packs</strong><p class="mb-0 muted">Download ready-to-share monthly performance decks.</p></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-panel" data-dashboard-panel="settings" hidden>
+          <div class="dashboard-card">
+            <h2 class="h5 mb-3">Account Settings</h2>
+            <form class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="timezone">Timezone</label>
+                <select id="timezone" class="form-select">
+                  <option>Asia/Kolkata</option>
+                  <option>UTC</option>
+                  <option>America/New_York</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="brandColor">Brand Color</label>
+                <input id="brandColor" class="form-control" type="text" value="#7c3aed">
+              </div>
+              <div class="col-12">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="emailAlerts" checked>
+                  <label class="form-check-label" for="emailAlerts">Send email alerts for campaign milestones</label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="weeklySummary" checked>
+                  <label class="form-check-label" for="weeklySummary">Deliver weekly summary reports</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="securityAlerts">
+                  <label class="form-check-label" for="securityAlerts">Notify on new login sessions</label>
+                </div>
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button type="button" class="btn btn-primary">Save Settings</button>
+                <button type="button" class="btn btn-outline-primary">Reset</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="dashboard-panel" data-dashboard-panel="profile" hidden id="profile">
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="dashboard-card h-100">
+                <h2 class="h5 mb-3">User Profile</h2>
+                <p class="mb-2"><strong>Name:</strong> <span data-user-name></span></p>
+                <p class="mb-2"><strong>Email:</strong> <span data-user-email></span></p>
+                <p class="mb-2"><strong>Role:</strong> <span data-user-role></span></p>
+                <p class="mb-0"><strong>Joined:</strong> <span data-user-joined></span></p>
+              </div>
+            </div>
+            <div class="col-lg-7">
+              <div class="dashboard-card h-100">
+                <h2 class="h5 mb-3">Profile Activity</h2>
+                <ul class="mb-0 ps-3">
+                  <li>Completed onboarding checklist</li>
+                  <li>Reviewed 4 campaign dashboards today</li>
+                  <li>Exported the latest client report</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
     </main>
   </div>
 
@@ -105,6 +311,3 @@
   <script src="assets/js/dashboard.js"></script>
 </body>
 </html>
-
-
-

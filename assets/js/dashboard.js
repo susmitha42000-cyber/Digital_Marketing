@@ -1,28 +1,44 @@
 document.addEventListener("DOMContentLoaded", () => {
   const user = requireSession();
   if (!user) return;
+
   populateProfile(user);
   initLogout();
-  drawCharts();
+  initDashboardNavigation();
+  window.addEventListener("resize", debounce(() => {
+    if (getActivePanelName() === "dashboard") {
+      drawCharts();
+    }
+  }, 150));
 });
 
 function requireSession() {
   const session = JSON.parse(localStorage.getItem("dm_session") || "null");
   const users = JSON.parse(localStorage.getItem("dm_users") || "[]");
-  const storedUser = session ? users.find((item) => item.email === session.email) : null;
+  const storedUser = session
+    ? users.find((item) => item.email.toLowerCase() === session.email.toLowerCase())
+    : null;
   const user = storedUser || (session ? { ...session } : null);
+
   if (!user) {
     location.href = "login.html";
     return null;
   }
+
   return user;
 }
 
 function populateProfile(user) {
   const displayName = user.name || user.username || user.email.split("@")[0];
+  const joinedAt = user.createdAt || user.loggedInAt;
+  const joinedLabel = joinedAt
+    ? new Intl.DateTimeFormat(undefined, { dateStyle: "medium" }).format(new Date(joinedAt))
+    : "Recently";
+
   document.querySelectorAll("[data-user-name]").forEach((el) => (el.textContent = displayName));
   document.querySelectorAll("[data-user-email]").forEach((el) => (el.textContent = user.email));
   document.querySelectorAll("[data-user-role]").forEach((el) => (el.textContent = user.role || "Client"));
+  document.querySelectorAll("[data-user-joined]").forEach((el) => (el.textContent = joinedLabel));
 }
 
 function initLogout() {
@@ -32,6 +48,59 @@ function initLogout() {
       location.href = "login.html";
     });
   });
+}
+
+function initDashboardNavigation() {
+  const links = Array.from(document.querySelectorAll("[data-dashboard-link]"));
+  const panels = Array.from(document.querySelectorAll("[data-dashboard-panel]"));
+
+  const showPanel = (panelName) => {
+    panels.forEach((panel) => {
+      const isActive = panel.dataset.dashboardPanel === panelName;
+      panel.hidden = !isActive;
+      panel.classList.toggle("is-active", isActive);
+    });
+
+    links.forEach((link) => {
+      const isActive = link.dataset.dashboardLink === panelName;
+      link.classList.toggle("active", isActive);
+    });
+
+    if (panelName === "dashboard") {
+      drawCharts();
+    }
+  };
+
+  links.forEach((link) => {
+    const target = link.dataset.dashboardLink;
+    if (!target || target === "logout") return;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      showPanel(target);
+    });
+  });
+
+  const initialPanel = getRequestedPanel(links) || "dashboard";
+  showPanel(initialPanel);
+}
+
+function getRequestedPanel(links) {
+  const hash = location.hash.replace("#", "");
+  if (!hash) return null;
+  return links.some((link) => link.dataset.dashboardLink === hash) ? hash : null;
+}
+
+function getActivePanelName() {
+  const activePanel = document.querySelector("[data-dashboard-panel]:not([hidden])");
+  return activePanel ? activePanel.dataset.dashboardPanel : "dashboard";
+}
+
+function debounce(fn, delay) {
+  let timer = null;
+  return (...args) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => fn(...args), delay);
+  };
 }
 
 function drawCharts() {

@@ -11,43 +11,27 @@
 </head>
 <body>
   <div class="loader"><div class="spinner-border text-primary" role="status" aria-label="Loading"></div></div>
-  <main class="auth-page">
+  <main class="auth-page auth-page-centered">
     <div class="container">
-      <div class="row g-4 align-items-stretch">
-        <div class="col-lg-5 reveal">
-          <div class="glass-card h-100 p-4 text-white" style="background: linear-gradient(135deg, rgba(7,17,33,.82), rgba(18,60,123,.72));">
-            <div class="footer-brand mb-3">
-              <img class="site-logo" src="assets/stackly-logo-theme.svg" alt="Stackly logo">
-              <div>
-                <h1 class="h4 mb-0 text-white">Welcome back</h1>
-                <p class="mb-0 text-white-50">Access your marketing dashboard and performance insights.</p>
-              </div>
-            </div>
-            <div class="mt-4">
-              <div class="d-flex gap-3 mb-3"><i class="bi bi-check-circle-fill text-info fs-4"></i><p class="mb-0">Review campaign performance from one place.</p></div>
-              <div class="d-flex gap-3 mb-3"><i class="bi bi-check-circle-fill text-info fs-4"></i><p class="mb-0">Track leads, revenue, and channel quality.</p></div>
-              <div class="d-flex gap-3"><i class="bi bi-check-circle-fill text-info fs-4"></i><p class="mb-0">Move from login to the dashboard in one click.</p></div>
-            </div>
-          </div>
-        </div>
-        <div class="col-lg-7 reveal">
-          <form id="loginForm" class="auth-card" novalidate>
+      <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6 col-xl-5 reveal">
+          <form id="loginForm" class="auth-card auth-card-centered auth-card-login-panel" novalidate autocomplete="off">
             <h2 class="h2 fw-bold mb-2">Login</h2>
             <p class="muted mb-4">Access your marketing dashboard.</p>
             <div class="mb-3">
               <label for="loginEmail" class="form-label">Email</label>
-              <input class="form-control" id="loginEmail" type="email" placeholder="name@example.com">
+              <input class="form-control" id="loginEmail" type="email" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
               <div class="error-message" data-error-for="loginEmail"></div>
             </div>
             <div class="mb-3 position-relative">
               <label for="loginPassword" class="form-label">Password</label>
-              <input class="form-control pe-5" id="loginPassword" type="password" placeholder="Enter your password">
+              <input class="form-control pe-5" id="loginPassword" type="password" placeholder="Enter your password" autocomplete="new-password" autocapitalize="off" spellcheck="false">
               <button class="password-toggle" type="button" data-toggle-password="loginPassword" aria-label="Show password"><i class="bi bi-eye"></i></button>
               <div class="error-message" data-error-for="loginPassword"></div>
             </div>
             <div class="mb-3">
               <label for="loginRole" class="form-label">Role</label>
-              <select class="form-select" id="loginRole">
+              <select class="form-select" id="loginRole" autocomplete="off">
                 <option value="">Select role</option>
                 <option>Admin</option>
                 <option>Manager</option>
@@ -61,9 +45,17 @@
                 <input class="form-check-input" id="rememberMe" type="checkbox">
                 <label class="form-check-label" for="rememberMe">Remember Me</label>
               </div>
-              <a class="text-primary" href="#">Forgot Password?</a>
+              <a class="text-primary" href="404.html">Forgot Password?</a>
             </div>
             <button class="btn btn-primary w-100" type="submit">Login</button>
+            <div class="auth-social mt-4">
+              <span class="muted small">Connect with</span>
+              <div class="d-flex justify-content-center gap-2 mt-2">
+                <a class="social-link" href="404.html" aria-label="Continue with Facebook"><i class="bi bi-facebook"></i></a>
+                <a class="social-link" href="404.html" aria-label="Continue with Google"><i class="bi bi-google"></i></a>
+                <a class="social-link" href="404.html" aria-label="Continue with LinkedIn"><i class="bi bi-linkedin"></i></a>
+              </div>
+            </div>
             <p class="text-center mt-3 mb-0"><a class="text-primary" href="signup.html">Create a new account</a></p>
           </form>
         </div>
@@ -76,6 +68,3 @@
   <script src="assets/js/auth.js"></script>
 </body>
 </html>
-
-
-

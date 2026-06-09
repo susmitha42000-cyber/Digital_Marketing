@@ -6,9 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initLoader();
   initAOS();
   initRevealAnimations();
+  initHeroSwiper();
   initCounters();
   initPortfolioFilters();
   setFooterYear();
+  initFooterInteractions();
   normalizeSignupButtons();
 });
 
@@ -21,17 +23,28 @@ function setActiveNav() {
 }
 
 function initTheme() {
-  const saved = localStorage.getItem("dm_theme") || "light";
-  document.documentElement.setAttribute("data-theme", saved);
+  const storageKey = "dm_theme";
+  const savedTheme = localStorage.getItem(storageKey);
+  const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const initialTheme = savedTheme || preferredTheme;
+
+  const renderTheme = (theme) => {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme = theme;
+    document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+      button.innerHTML = theme === "dark" ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
+      button.setAttribute("aria-pressed", theme === "dark");
+      button.setAttribute("title", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    });
+  };
+
+  renderTheme(initialTheme);
+
   document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
-    button.innerHTML = saved === "dark" ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
     button.addEventListener("click", () => {
       const current = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", current);
-      localStorage.setItem("dm_theme", current);
-      document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-        btn.innerHTML = current === "dark" ? '<i class="bi bi-sun"></i>' : '<i class="bi bi-moon"></i>';
-      });
+      localStorage.setItem(storageKey, current);
+      renderTheme(current);
     });
   });
 }
@@ -104,6 +117,84 @@ function initRevealAnimations() {
   items.forEach((item) => observer.observe(item));
 }
 
+function initHeroSwiper() {
+  const root = document.querySelector("[data-hero-swiper]");
+  if (!root) return;
+
+  const slides = Array.from(root.querySelectorAll(".hero-slide"));
+  const dots = Array.from(root.querySelectorAll("[data-hero-dot]"));
+  const prevButton = root.querySelector("[data-hero-prev]");
+  const nextButton = root.querySelector("[data-hero-next]");
+
+  if (slides.length < 2) return;
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
+  if (activeIndex < 0) activeIndex = 0;
+  let timerId = null;
+
+  function render(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    const prevIndex = (activeIndex - 1 + slides.length) % slides.length;
+    const nextIndex = (activeIndex + 1) % slides.length;
+
+    slides.forEach((slide, slideIndex) => {
+      slide.classList.toggle("is-active", slideIndex === activeIndex);
+      slide.classList.toggle("is-prev", slideIndex === prevIndex);
+      slide.classList.toggle("is-next", slideIndex === nextIndex);
+    });
+
+    dots.forEach((dot, dotIndex) => {
+      dot.classList.toggle("is-active", dotIndex === activeIndex);
+    });
+  }
+
+  function stopAutoplay() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function startAutoplay() {
+    if (reduceMotion || timerId) return;
+    timerId = window.setInterval(() => render(activeIndex + 1), 4400);
+  }
+
+  function go(delta) {
+    render(activeIndex + delta);
+  }
+
+  render(activeIndex);
+  startAutoplay();
+
+  prevButton?.addEventListener("click", () => {
+    stopAutoplay();
+    go(-1);
+    startAutoplay();
+  });
+
+  nextButton?.addEventListener("click", () => {
+    stopAutoplay();
+    go(1);
+    startAutoplay();
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const slideIndex = Number(dot.dataset.heroDot || 0);
+      stopAutoplay();
+      render(slideIndex);
+      startAutoplay();
+    });
+  });
+
+  root.addEventListener("mouseenter", stopAutoplay);
+  root.addEventListener("mouseleave", startAutoplay);
+  root.addEventListener("focusin", stopAutoplay);
+  root.addEventListener("focusout", startAutoplay);
+}
+
 function initCounters() {
   const counters = document.querySelectorAll("[data-count]");
   if (!counters.length) return;
@@ -160,6 +251,77 @@ function setFooterYear() {
   const year = new Date().getFullYear();
   document.querySelectorAll("[data-year]").forEach((el) => {
     el.textContent = year;
+  });
+}
+
+function initFooterInteractions() {
+  document.querySelectorAll("footer .footer-brand").forEach((brand) => {
+    brand.setAttribute("role", "link");
+    brand.setAttribute("tabindex", "0");
+    brand.setAttribute("aria-label", "Go to home page");
+    brand.addEventListener("click", () => {
+      location.href = "index.html";
+    });
+    brand.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        location.href = "index.html";
+      }
+    });
+  });
+
+  document.querySelectorAll("footer h3").forEach((heading) => {
+    const title = heading.textContent.trim().toLowerCase();
+    const list = heading.nextElementSibling;
+    if (title === "quick links" && list && !list.querySelector('a[href="pricing.html"]')) {
+      const item = document.createElement("li");
+      item.innerHTML = '<a href="pricing.html">Pricing</a>';
+      list.appendChild(item);
+    }
+
+    if (title === "services" && list) {
+      list.querySelectorAll("a").forEach((link) => {
+        link.href = "404.html";
+      });
+    }
+  });
+
+  document.querySelectorAll(".footer-newsletter").forEach((form) => {
+    const input = form.querySelector('input[type="email"]');
+    const button = form.querySelector("button");
+    if (!input || !button) return;
+
+    const message = document.createElement("div");
+    message.className = "footer-newsletter-message";
+    message.setAttribute("aria-live", "polite");
+    form.appendChild(message);
+
+    const submitNewsletter = (event) => {
+      event.preventDefault();
+      const email = input.value.trim();
+      if (!email) {
+        input.classList.add("is-invalid");
+        message.textContent = "Please fill the data in that input field.";
+        message.classList.remove("text-success");
+        message.classList.add("text-warning");
+        input.focus();
+        return;
+      }
+
+      input.classList.remove("is-invalid");
+      message.textContent = "Subscribed successfully.";
+      message.classList.remove("text-warning");
+      message.classList.add("text-success");
+      showToast("Subscribed successfully.", "success");
+      form.reset();
+    };
+
+    button.addEventListener("click", submitNewsletter);
+    form.addEventListener("submit", submitNewsletter);
+    input.addEventListener("input", () => {
+      input.classList.remove("is-invalid");
+      message.textContent = "";
+    });
   });
 }
 

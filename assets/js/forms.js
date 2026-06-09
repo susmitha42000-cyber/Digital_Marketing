@@ -39,3 +39,20 @@ function initContactForm() {
     showToast("Your message has been sent successfully.", "success");
   });
 }
+document.addEventListener('DOMContentLoaded', () => {
+  const placeholderMap = [
+    { selector: 'input[name*="name"], input[id*="name"]', value: 'Enter your full name' },
+    { selector: 'input[type="email"], input[name*="email"], input[id*="email"]', value: 'Enter your email address' },
+    { selector: 'input[type="tel"], input[name*="phone"], input[id*="phone"]', value: 'Enter your phone number' },
+    { selector: 'input[name*="subject"], input[id*="subject"]', value: 'Enter subject' },
+    { selector: 'textarea[name*="message"], textarea[id*="message"]', value: 'Write your message' },
+  ];
+
+  placeholderMap.forEach(({ selector, value }) => {
+    document.querySelectorAll(selector).forEach((field) => {
+      if (!field.getAttribute('placeholder')) {
+        field.setAttribute('placeholder', value);
+      }
+    });
+  });
+});

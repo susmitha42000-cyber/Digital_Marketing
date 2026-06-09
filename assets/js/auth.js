@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSignup();
   initLogin();
   initPasswordToggles();
-  fillRememberedEmail();
+  clearAutofilledLoginFields();
 });
 
 function getUsers() {
@@ -16,6 +16,7 @@ function saveUsers(users) {
 function initSignup() {
   const form = document.getElementById("signupForm");
   if (!form) return;
+  initSignupInputFilters();
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     clearErrors(form);
@@ -29,6 +30,14 @@ function initSignup() {
     });
     if (fieldValue("signupEmail") && !isEmail(fieldValue("signupEmail"))) {
       setError("signupEmail", "Enter a valid email address.");
+      valid = false;
+    }
+    if (fieldValue("signupName") && !/^[A-Za-z\s]+$/.test(fieldValue("signupName"))) {
+      setError("signupName", "Use letters and spaces only.");
+      valid = false;
+    }
+    if (fieldValue("signupUsername") && !/^[A-Za-z]+$/.test(fieldValue("signupUsername"))) {
+      setError("signupUsername", "Use letters only.");
       valid = false;
     }
     if (fieldValue("signupPhone") && !isPhone(fieldValue("signupPhone"))) {
@@ -70,6 +79,33 @@ function initSignup() {
     showToast("Account created successfully. Please login.", "success");
     setTimeout(() => (location.href = "login.html"), 1200);
   });
+}
+
+function initSignupInputFilters() {
+  const nameInput = document.getElementById("signupName");
+  const usernameInput = document.getElementById("signupUsername");
+  const phoneInput = document.getElementById("signupPhone");
+
+  if (nameInput) {
+    nameInput.addEventListener("input", () => {
+      const cleaned = nameInput.value.replace(/[^A-Za-z\s]/g, "");
+      if (cleaned !== nameInput.value) nameInput.value = cleaned;
+    });
+  }
+
+  if (usernameInput) {
+    usernameInput.addEventListener("input", () => {
+      const cleaned = usernameInput.value.replace(/[^A-Za-z]/g, "");
+      if (cleaned !== usernameInput.value) usernameInput.value = cleaned;
+    });
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener("input", () => {
+      const cleaned = phoneInput.value.replace(/\D/g, "");
+      if (cleaned !== phoneInput.value) phoneInput.value = cleaned;
+    });
+  }
 }
 
 function initLogin() {
@@ -122,6 +158,7 @@ function initLogin() {
         username: sessionUser.username,
         email: sessionUser.email,
         role: sessionUser.role,
+        createdAt: sessionUser.createdAt || new Date().toISOString(),
         loggedInAt: new Date().toISOString(),
       })
     );
@@ -141,11 +178,13 @@ function initPasswordToggles() {
   });
 }
 
-function fillRememberedEmail() {
-  const input = document.getElementById("loginEmail");
-  const remembered = localStorage.getItem("dm_remember_email");
-  if (input && remembered) {
-    input.value = remembered;
-    document.getElementById("rememberMe").checked = true;
+function clearAutofilledLoginFields() {
+  const emailInput = document.getElementById("loginEmail");
+  const passwordInput = document.getElementById("loginPassword");
+  if (emailInput) {
+    emailInput.value = "";
+  }
+  if (passwordInput) {
+    passwordInput.value = "";
   }
 }
