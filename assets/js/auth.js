@@ -41,7 +41,7 @@ function initSignup() {
       valid = false;
     }
     if (fieldValue("signupPhone") && !isPhone(fieldValue("signupPhone"))) {
-      setError("signupPhone", "Enter a valid phone number.");
+      setError("signupPhone", "Use digits only for your phone number.");
       valid = false;
     }
     if (fieldValue("signupPassword") && !isStrongPassword(fieldValue("signupPassword"))) {

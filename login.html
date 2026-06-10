@@ -20,7 +20,7 @@
             <p class="muted mb-4">Access your marketing dashboard.</p>
             <div class="mb-3">
               <label for="loginEmail" class="form-label">Email</label>
-              <input class="form-control" id="loginEmail" type="email" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <input class="form-control" id="loginEmail" type="email" inputmode="email" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a valid email address">
               <div class="error-message" data-error-for="loginEmail"></div>
             </div>
             <div class="mb-3 position-relative">

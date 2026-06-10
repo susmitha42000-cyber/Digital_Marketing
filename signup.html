@@ -31,17 +31,17 @@
               </div>
               <div class="col-md-6">
                 <label for="signupEmail" class="form-label">Email Address</label>
-                <input class="form-control" id="signupEmail" type="email" placeholder="name@example.com" autocomplete="email">
+                <input class="form-control" id="signupEmail" type="email" inputmode="email" placeholder="name@example.com" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a valid email address">
                 <div class="error-message" data-error-for="signupEmail"></div>
               </div>
               <div class="col-md-6">
                 <label for="signupPhone" class="form-label">Phone Number</label>
-                <input class="form-control" id="signupPhone" type="tel" placeholder="+1 212 555 0188" inputmode="numeric" autocomplete="tel" data-digits-only="true">
+                <input class="form-control" id="signupPhone" type="tel" placeholder="2125550188" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10,15}" title="Enter 10 to 15 digits only" maxlength="15" data-digits-only="true">
                 <div class="error-message" data-error-for="signupPhone"></div>
               </div>
               <div class="col-md-6 position-relative">
                 <label for="signupPassword" class="form-label">Password</label>
-                <input class="form-control pe-5" id="signupPassword" type="password" placeholder="Create a strong password">
+                <input class="form-control pe-5" id="signupPassword" type="password" placeholder="Create a strong password" minlength="8" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).{8,}$" title="Use 8+ characters with uppercase, lowercase, number, and symbol">
                 <button class="password-toggle" type="button" data-toggle-password="signupPassword" aria-label="Show password"><i class="bi bi-eye"></i></button>
                 <div class="error-message" data-error-for="signupPassword"></div>
               </div>

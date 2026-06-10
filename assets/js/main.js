@@ -288,8 +288,7 @@ function initFooterInteractions() {
 
   document.querySelectorAll(".footer-newsletter").forEach((form) => {
     const input = form.querySelector('input[type="email"]');
-    const button = form.querySelector("button");
-    if (!input || !button) return;
+    if (!input) return;
 
     const message = document.createElement("div");
     message.className = "footer-newsletter-message";
@@ -299,12 +298,13 @@ function initFooterInteractions() {
     const submitNewsletter = (event) => {
       event.preventDefault();
       const email = input.value.trim();
-      if (!email) {
+      if (!email || !input.checkValidity()) {
         input.classList.add("is-invalid");
-        message.textContent = "Please fill the data in that input field.";
+        message.textContent = "Please enter a valid email address.";
         message.classList.remove("text-success");
         message.classList.add("text-warning");
         input.focus();
+        input.reportValidity();
         return;
       }
 
@@ -316,7 +316,6 @@ function initFooterInteractions() {
       form.reset();
     };
 
-    button.addEventListener("click", submitNewsletter);
     form.addEventListener("submit", submitNewsletter);
     input.addEventListener("input", () => {
       input.classList.remove("is-invalid");
@@ -350,7 +349,11 @@ function fieldValue(id) {
 function setError(id, message) {
   const field = document.getElementById(id);
   const error = document.querySelector(`[data-error-for="${id}"]`);
-  if (error) error.textContent = message;
+  if (error) {
+    error.innerHTML = message
+      ? `<span class="error-message-icon" aria-hidden="true"><i class="bi bi-exclamation-circle-fill"></i></span><span>${message}</span>`
+      : "";
+  }
   if (field) field.classList.toggle("is-invalid", Boolean(message));
 }
 
@@ -364,7 +367,7 @@ function isEmail(value) {
 }
 
 function isPhone(value) {
-  return /^[+]?[\d\s-]{10,15}$/.test(value);
+  return /^\d{10,15}$/.test(value);
 }
 
 function isStrongPassword(value) {

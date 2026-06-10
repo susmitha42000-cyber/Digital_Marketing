@@ -21,7 +21,7 @@ function initContactForm() {
       valid = false;
     }
     if (fieldValue("phone") && !isPhone(fieldValue("phone"))) {
-      setError("phone", "Enter a valid phone number.");
+      setError("phone", "Use digits only for your phone number.");
       valid = false;
     }
     if (!valid) return;
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const placeholderMap = [
     { selector: 'input[name*="name"], input[id*="name"]', value: 'Enter your full name' },
     { selector: 'input[type="email"], input[name*="email"], input[id*="email"]', value: 'Enter your email address' },
-    { selector: 'input[type="tel"], input[name*="phone"], input[id*="phone"]', value: 'Enter your phone number' },
+    { selector: 'input[type="tel"], input[name*="phone"], input[id*="phone"]', value: 'Enter digits only' },
     { selector: 'input[name*="subject"], input[id*="subject"]', value: 'Enter subject' },
     { selector: 'textarea[name*="message"], textarea[id*="message"]', value: 'Write your message' },
   ];
@@ -53,6 +53,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!field.getAttribute('placeholder')) {
         field.setAttribute('placeholder', value);
       }
+    });
+  });
+
+  document.querySelectorAll('input[type="tel"], input[data-digits-only="true"]').forEach((field) => {
+    field.addEventListener('input', () => {
+      const cleaned = field.value.replace(/\D/g, '');
+      if (cleaned !== field.value) field.value = cleaned;
     });
   });
 });

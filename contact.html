@@ -93,12 +93,12 @@
                 </div>
                 <div class="col-md-6">
                   <label for="email" class="form-label">Email</label>
-                  <input class="form-control" id="email" type="email" placeholder="name@example.com">
+                  <input class="form-control" id="email" type="email" inputmode="email" autocomplete="email" pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Enter a valid email address" placeholder="name@example.com">
                   <div class="error-message" data-error-for="email"></div>
                 </div>
                 <div class="col-md-6">
                   <label for="phone" class="form-label">Phone Number</label>
-                  <input class="form-control" id="phone" type="tel" placeholder="+1 212 555 0188">
+                  <input class="form-control" id="phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10,15}" title="Enter 10 to 15 digits only" maxlength="15" placeholder="2125550188">
                   <div class="error-message" data-error-for="phone"></div>
                 </div>
                 <div class="col-md-6">

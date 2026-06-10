@@ -583,8 +583,11 @@ svg {
 .hero-stage {
   position: relative;
   min-height: 560px;
-  display: grid;
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 18px;
   padding: 24px;
   min-width: 0;
 }
@@ -602,6 +605,7 @@ svg {
 
 .hero-stage-frame {
   position: relative;
+  width: 100%;
   min-height: 520px;
   border-radius: 34px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -825,10 +829,12 @@ svg {
 }
 
 .hero-swiper-controls {
-  position: absolute;
-  left: 50%;
-  bottom: 6px;
-  transform: translateX(-50%);
+  position: relative;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  align-self: center;
+  margin-top: 6px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1396,6 +1402,12 @@ textarea.form-control::placeholder {
   box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.24);
 }
 
+.form-control.is-invalid,
+.form-select.is-invalid {
+  background-image: none !important;
+  padding-right: 0.75rem;
+}
+
 .auth-card .form-select {
   color: #182033;
   background-color: rgba(255, 255, 255, 0.96);
@@ -1497,6 +1509,17 @@ textarea.form-control::placeholder {
   margin-top: 4px;
   color: #dc3545;
   font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.error-message-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  font-size: 1rem;
 }
 
 .auth-page {
@@ -1731,6 +1754,16 @@ textarea.form-control::placeholder {
   box-shadow: 0 0 0 0.22rem rgba(124, 58, 237, 0.16);
 }
 
+.auth-card input[type="password"]::-ms-reveal,
+.auth-card input[type="password"]::-ms-clear {
+  display: none;
+}
+
+.auth-card input[type="password"]::-webkit-textfield-decoration-container,
+.auth-card input[type="password"]::-webkit-credentials-auto-fill-button {
+  display: none;
+}
+
 .auth-card-login .password-toggle {
   top: 40px;
 }
@@ -1786,9 +1819,22 @@ textarea.form-control::placeholder {
   position: absolute;
   right: 10px;
   top: 39px;
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
   border: 0;
   background: transparent;
   color: var(--muted);
+  padding: 0;
+  line-height: 1;
+  z-index: 2;
+  border-radius: 10px;
+}
+
+.password-toggle i {
+  font-size: 1rem;
+  line-height: 1;
 }
 
 .dashboard-shell {
@@ -2066,6 +2112,7 @@ footer .footer-brand {
   .hero-stage {
     min-height: 500px;
     padding: 16px;
+    gap: 14px;
   }
 
   .hero-stage-frame {
@@ -2131,6 +2178,7 @@ footer .footer-brand {
   .hero-stage {
     min-height: 440px;
     padding: 14px;
+    gap: 12px;
   }
 
   .hero-stage-frame {
@@ -2246,7 +2294,7 @@ footer .footer-brand {
   }
 
   .hero-swiper-controls {
-    bottom: 8px;
+    margin-top: 4px;
   }
 
   .page-hero {
@@ -2351,8 +2399,8 @@ footer .footer-brand {
   }
 
   .hero-swiper-controls {
-    bottom: 0;
-    transform: translateX(-50%) scale(0.92);
+    margin-top: 2px;
+    transform: scale(0.92);
   }
 
   .page-hero {
